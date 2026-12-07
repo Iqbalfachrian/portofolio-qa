@@ -3,12 +3,13 @@
   const themeToggle = document.querySelector('[data-theme-toggle]');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
 
-  let savedTheme = 'dark';
+  let savedTheme = 'light';
 
   try {
-    savedTheme = window.localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark';
+    const storedTheme = window.localStorage.getItem('portfolio-theme');
+    if (storedTheme === 'light' || storedTheme === 'dark') savedTheme = storedTheme;
   } catch {
-    savedTheme = 'dark';
+    savedTheme = 'light';
   }
 
   const setTheme = (theme) => {
@@ -118,7 +119,9 @@
   setMenuState(false);
 
   navToggle?.addEventListener('click', () => {
-    setMenuState(navToggle.getAttribute('aria-expanded') !== 'true');
+    const isOpening = navToggle.getAttribute('aria-expanded') !== 'true';
+    setMenuState(isOpening);
+    if (isOpening) navItems[0]?.focus();
   });
 
   navBreakpoint.addEventListener('change', () => setMenuState(false));
@@ -128,7 +131,9 @@
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setMenuState(false);
+    if (event.key !== 'Escape' || navToggle?.getAttribute('aria-expanded') !== 'true') return;
+    setMenuState(false);
+    navToggle.focus();
   });
 
   const setActiveLink = (id) => {
