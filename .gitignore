@@ -1,0 +1,26 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Local Vercel metadata
+.vercel/
+
+# Dependencies and generated test output
+node_modules/
+coverage/
+playwright-report/
+test-results/
+
+# Logs and editor swap files
+*.log
+*.swp
+*.swo
+
+AGENTS.md 
+DESIGN.md
