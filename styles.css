@@ -14,10 +14,14 @@
   --glass-menu-tint: rgba(25, 25, 25, 0.84);
   --glass-top-highlight: rgba(255, 255, 255, 0.22);
   --glass-bottom-edge: rgba(255, 255, 255, 0.05);
-  --glass-card-tint: rgba(44, 44, 44, 0.76);
-  --glass-card-line: rgba(193, 204, 215, 0.24);
-  --glass-card-highlight: rgba(255, 255, 255, 0.13);
-  --glass-work-visual-tint: rgba(255, 255, 255, 0.96);
+  --glass-card-tint: rgba(33, 38, 43, 0.82);
+  --glass-card-line: rgba(172, 200, 222, 0.38);
+  --glass-card-highlight: rgba(224, 240, 253, 0.62);
+  --glass-card-reflection: rgba(212, 230, 244, 0.16);
+  --glass-card-refraction: rgba(151, 198, 232, 0.24);
+  --glass-card-rim-shadow: rgba(2, 8, 14, 0.48);
+  --glass-card-contact-shadow: rgba(0, 0, 0, 0.35);
+  --glass-work-visual-tint: rgba(255, 255, 255, 0.84);
   --icon-surface: #242424;
   --tag-surface: #252a30;
   --tag-text: #d0d7df;
@@ -55,10 +59,14 @@ html[data-theme="light"] {
   --glass-menu-tint: rgba(230, 238, 247, 0.84);
   --glass-top-highlight: rgba(255, 255, 255, 0.98);
   --glass-bottom-edge: rgba(16, 35, 56, 0.12);
-  --glass-card-tint: rgba(229, 239, 249, 0.72);
-  --glass-card-line: rgba(73, 103, 132, 0.31);
-  --glass-card-highlight: rgba(255, 255, 255, 0.8);
-  --glass-work-visual-tint: rgba(255, 255, 255, 0.72);
+  --glass-card-tint: rgba(213, 227, 243, 0.70);
+  --glass-card-line: rgba(81, 119, 155, 0.36);
+  --glass-card-highlight: rgba(255, 255, 255, 0.98);
+  --glass-card-reflection: rgba(255, 255, 255, 0.70);
+  --glass-card-refraction: rgba(123, 169, 211, 0.30);
+  --glass-card-rim-shadow: rgba(77, 121, 161, 0.17);
+  --glass-card-contact-shadow: rgba(41, 73, 106, 0.13);
+  --glass-work-visual-tint: rgba(255, 255, 255, 0.58);
   --icon-surface: #f3f6f8;
   --tag-surface: #edf2f6;
   --tag-text: #55667b;
@@ -1847,18 +1855,26 @@ html[data-theme="light"] .hero-recognition-link:hover {
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
   :is(.tool-group, .capability-card, .work-card, .timeline-recognition,
       .education-list, .credentials-list, .certificate-preview) {
-    --glass-card-rim: inset 0 1px 0 var(--glass-card-highlight),
-      inset 0 -1px 0 var(--glass-bottom-edge);
+    /* Give the upper reflection and lower refraction separate edges. */
+    --glass-card-rim:
+      inset 0 1px 0 var(--glass-card-highlight),
+      inset -1px -2px 0 var(--glass-card-refraction),
+      inset 0 4px 9px var(--glass-card-reflection),
+      inset 0 -5px 12px var(--glass-card-rim-shadow);
     background-color: var(--glass-card-tint);
-    background-image: linear-gradient(180deg, var(--glass-card-highlight), transparent 4.5rem);
+    background-image:
+      radial-gradient(ellipse 95% 4.75rem at 0% 0%, var(--glass-card-reflection), transparent 100%),
+      radial-gradient(ellipse 90% 3.75rem at 100% 100%, var(--glass-card-refraction), transparent 100%);
     box-shadow: var(--glass-card-rim);
-    -webkit-backdrop-filter: blur(12px) saturate(125%);
-    backdrop-filter: blur(12px) saturate(125%);
+    -webkit-backdrop-filter: blur(18px) saturate(135%);
+    backdrop-filter: blur(18px) saturate(135%);
   }
 
   html[data-theme="light"] :is(.tool-group, .capability-card, .work-card,
       .timeline-recognition, .education-list, .credentials-list, .certificate-preview) {
-    --muted: #536277;
+    --muted: #4d5d72;
+    --blue: #2858b5;
+    --green-strong: #236d55;
   }
 
   :is(.tool-group, .capability-card, .work-card, .certificate-preview) {
@@ -1866,8 +1882,10 @@ html[data-theme="light"] .hero-recognition-link:hover {
   }
 
   .tool-group,
-  .work-card {
-    box-shadow: var(--glass-card-rim), var(--shadow-sm);
+  .capability-card,
+  .work-card,
+  .certificate-preview {
+    box-shadow: var(--glass-card-rim), 0 5px 13px var(--glass-card-contact-shadow);
   }
 
   .work-card:hover,
