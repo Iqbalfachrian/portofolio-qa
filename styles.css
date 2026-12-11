@@ -1365,14 +1365,10 @@ html[data-theme="light"] .hero-recognition-link:hover {
 
 .education-row {
   display: grid;
-  grid-template-columns: minmax(78px, 0.45fr) minmax(0, 1.55fr);
+  grid-template-columns: 4.5rem minmax(0, 1fr);
   gap: 0.9rem;
   padding: 0.9rem;
   border-bottom: 1px solid var(--line);
-}
-
-:where(#formal-education-title + .education-list) > .education-row {
-  grid-template-columns: max-content minmax(0, 1fr);
 }
 
 :where(#formal-education-title + .education-list) .education-row p span {
